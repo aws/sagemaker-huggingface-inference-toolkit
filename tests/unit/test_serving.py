@@ -27,3 +27,13 @@ def test_retry_if_error():
     from sagemaker_huggingface_inference_toolkit import serving
 
     serving._retry_if_error(Exception)
+
+
+def test_retry_on_process_and_os_errors():
+    from subprocess import CalledProcessError
+
+    from sagemaker_huggingface_inference_toolkit import serving
+
+    assert serving._retry_if_error(CalledProcessError(1, "cmd"))
+    assert serving._retry_if_error(OSError())
+    assert not serving._retry_if_error(ValueError())

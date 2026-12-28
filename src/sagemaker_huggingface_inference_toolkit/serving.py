@@ -21,7 +21,7 @@ HANDLER_SERVICE = handler_service.__name__
 
 
 def _retry_if_error(exception):
-    return isinstance(exception, CalledProcessError or OSError)
+    return isinstance(exception, (CalledProcessError, OSError))
 
 
 @retry(stop_max_delay=1000 * 50, retry_on_exception=_retry_if_error)
